@@ -1,5 +1,5 @@
-import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class App {
     public static void main(String[] args) throws Exception {
@@ -15,22 +15,25 @@ public class App {
 
         do {
             System.out.println("""
-                    Escolha a opção desejada:
+                    \nEscolha a opção desejada:
                     1 - Cadastrar despesa
                     2 - Listar despesas
                     3 - Alterar despesa
                     4 - Excluir despesa
                     5 - Consultar quantidade de despesas
-                    6 - Encerrar o programa
+                    6 - Consultar valor das despesas
+                    7 - Encerrar o programa
                     """);
             escolha = input.nextInt();
             input.nextLine();
+            
             switch (escolha) {
                 case 1:
                     System.out.println("Você escolheu a opção 1\nDigite uma despesa:");
                     String adicionar = input.nextLine();
                     despesa.add(adicionar);
-                    System.out.println("Digite o valor R$:");
+                    
+                    System.out.println("Digite o valor R$: ");
                     compraDespesa = input.nextDouble();
 
                     totalDespesa += compraDespesa;
@@ -49,10 +52,11 @@ public class App {
                             System.out.printf("%d° - %s\n", i + 1, despesa.get(i));
                         }
                     }
+                    System.out.println("");
                     break;
 
                 case 3:
-                    System.out.println("Escolha para alterar:");
+                    System.out.println("Escolha o numero para alterar:");
                     for (int i = 0; i < despesa.size(); i++) {
                         System.out.printf("%d° - %s\n", i + 1, despesa.get(i));
                     }
@@ -86,13 +90,17 @@ public class App {
                     break;
 
                 case 6:
+                    System.out.printf("O valor total das despesas ate o momento é de\nR$: %.2f\n", totalDespesa);
+                    break;
+
+                case 7:
                     System.out.println("Programa encerrado.\n");
                     break;
                 default:
                     System.out.println("ERROR!\nOpção errada! Tente novamente");
                     break;
             }
-        } while (escolha != 6);
+        } while (escolha != 7);
 
         input.close();
     }
