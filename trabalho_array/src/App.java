@@ -26,20 +26,20 @@ public class App {
                     """);
             escolha = input.nextInt();
             input.nextLine();
-            
+
             switch (escolha) {
                 case 1:
                     System.out.println("Você escolheu a opção 1\nDigite uma despesa:");
                     String adicionar = input.nextLine();
                     despesa.add(adicionar);
-                    
+
                     System.out.println("Digite o valor R$: ");
                     compraDespesa = input.nextDouble();
 
                     totalDespesa += compraDespesa;
                     System.out.println("");
 
-                    System.out.printf("Sua despesa ate o momento é de: %.2f\n", totalDespesa);
+                    System.out.printf("Sua despesa ate o momento é de: R$%.2f\n", totalDespesa);
 
                     System.out.println("");
 
